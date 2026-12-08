@@ -11,9 +11,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: dtolnay/rust-toolchain@stable
-
       - uses: Swatinem/rust-cache@v2
 
       - name: Check and build release binaries
@@ -35,3 +33,53 @@ jobs:
             target/release/green-christmas-tree.exe
             target/release/cursor-snowflakes.exe
             installer/christmas-widgets-setup.exe
+
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-apple-darwin
+            arch: x86_64
+          - target: aarch64-apple-darwin
+            arch: arm64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build release binaries
+        run: cargo build --release --workspace --target ${{ matrix.target }}
+
+      - name: Package .app bundles
+        run: |
+          mkdir -p dist
+          for pair in "green-christmas-tree:Green Christmas Tree:ua.pp.andriilytvyn.green-christmas-tree" "cursor-snowflakes:Cursor Snowflakes:ua.pp.andriilytvyn.cursor-snowflakes"; do
+            IFS=":" read -r bin name bid <<< "$pair"
+            app="dist/${name}.app"
+            mkdir -p "${app}/Contents/MacOS"
+            cp "target/${{ matrix.target }}/release/${bin}" "${app}/Contents/MacOS/${bin}"
+            cat > "${app}/Contents/Info.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key><string>${bin}</string>
+            <key>CFBundleIdentifier</key><string>${bid}</string>
+            <key>CFBundleName</key><string>${name}</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>0.1.0</string>
+            <key>LSUIElement</key><true/>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          done
+          (cd dist && zip -r "../christmas-widgets-macos-${{ matrix.arch }}.zip" "Green Christmas Tree.app" "Cursor Snowflakes.app")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: christmas-widgets-macos-${{ matrix.arch }}
+          path: christmas-widgets-macos-${{ matrix.arch }}.zip
