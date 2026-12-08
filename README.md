@@ -22,9 +22,9 @@
 
 ## Apps
 
-- **Green Christmas Tree** (`green-christmas-tree.exe`) — draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.
-- **Cursor Snowflakes** (`cursor-snowflakes.exe`) — snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.
-- **Windows Installer** (`christmas-widgets-setup.exe`) — choose which widgets to install and optionally start them with Windows.
+- **Green Christmas Tree** (`green-christmas-tree.exe`) - draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.
+- **Cursor Snowflakes** (`cursor-snowflakes.exe`) - snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.
+- **Windows Installer** (`christmas-widgets-setup.exe`) - choose which widgets to install and optionally start them with Windows.
 
 ## Highlights
 
