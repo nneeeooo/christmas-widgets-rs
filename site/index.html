@@ -176,8 +176,10 @@
     .pig-wrap:hover .pig-img { filter: grayscale(0%); opacity: 1; }
     footer {
       border-top: 1px solid var(--border);
-      max-width: 960px;
       width: 100%;
+    }
+    .footer-inner {
+      max-width: 960px;
       margin: 0 auto;
       padding: 20px 24px 28px;
       display: flex;
@@ -188,8 +190,8 @@
       color: var(--muted);
       font-size: 0.8rem;
     }
-    footer a { color: var(--text); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .footer-inner a { color: var(--text); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -274,8 +276,10 @@
   </div>
 
   <footer>
-    <span>Original sprites and icons in assets/ belong to their respective authors.</span>
-    <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+    <div class="footer-inner">
+      <span>Original sprites and icons in assets/ belong to their respective authors.</span>
+      <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+    </div>
   </footer>
 
   <script>
