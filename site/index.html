@@ -132,6 +132,28 @@
       gap: 6px;
     }
     .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--muted-bg);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
     main { max-width: 960px; width: 100%; flex: 1; margin: 0 auto; padding: 64px 24px 48px; }
     .hero { text-align: center; max-width: 640px; margin: 0 auto 56px; }
     .tags {
@@ -335,6 +357,10 @@
           </svg>
           GitHub
         </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="uk">UK</button>
+        </div>
       </div>
     </div>
   </header>
@@ -365,21 +391,21 @@
           NSIS Installer
         </span>
       </div>
-      <h1>Christmas Widgets for Windows</h1>
-      <p class="sub">Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.</p>
+      <h1 data-i18n="hero_title">Christmas Widgets for Windows</h1>
+      <p class="sub" data-i18n="hero_sub">Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-setup.exe" download>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
           </svg>
-          Download for Windows
+          <span data-i18n="dl_btn">Download for Windows</span>
         </a>
       </div>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Apps</h2>
-      <p class="sec-lead">Pick the Windows installer or run the portable apps directly on Windows 10 &amp; Windows 11 (x64).</p>
+      <h2 class="sec-title" data-i18n="apps_title">Apps</h2>
+      <p class="sec-lead" data-i18n="apps_lead">Pick the Windows installer or run the portable apps directly on Windows 10 &amp; Windows 11 (x64).</p>
       <div class="grid">
         <div class="card">
           <h2>
@@ -387,9 +413,9 @@
               <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/>
               <path d="M12 22v-3"/>
             </svg>
-            Desktop Christmas Tree
+            <span data-i18n="card_tree_t">Desktop Christmas Tree</span>
           </h2>
-          <p>Draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.</p>
+          <p data-i18n="card_tree_p">Draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.</p>
         </div>
         <div class="card">
           <h2>
@@ -397,9 +423,9 @@
               <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
               <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
             </svg>
-            Cursor Snowflakes Overlay
+            <span data-i18n="card_snow_t">Cursor Snowflakes Overlay</span>
           </h2>
-          <p>Snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.</p>
+          <p data-i18n="card_snow_p">Snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.</p>
         </div>
         <div class="card">
           <h2>
@@ -407,64 +433,64 @@
               <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
               <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
             </svg>
-            Windows NSIS Installer
+            <span data-i18n="card_inst_t">Windows NSIS Installer</span>
           </h2>
-          <p>Choose which widgets to install, create shortcuts, and optionally start them with Windows.</p>
+          <p data-i18n="card_inst_p">Choose which widgets to install, create shortcuts, and optionally start them with Windows.</p>
         </div>
       </div>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Highlights</h2>
+      <h2 class="sec-title" data-i18n="hl_title">Highlights</h2>
       <ul class="doc-list">
-        <li><strong>Lightweight &amp; standalone:</strong> Fast native apps with no extra runtimes required.</li>
-        <li><strong>Multi-monitor ready:</strong> Smooth across multiple displays while keeping your taskbars visible.</li>
-        <li><strong>Easy controls:</strong> Right-click or use the system tray icon to toggle effects, opacity, startup, or exit.</li>
+        <li data-i18n-html="hl_1"><strong>Lightweight &amp; standalone:</strong> Fast native apps with no extra runtimes required.</li>
+        <li data-i18n-html="hl_2"><strong>Multi-monitor ready:</strong> Smooth across multiple displays while keeping your taskbars visible.</li>
+        <li data-i18n-html="hl_3"><strong>Easy controls:</strong> Right-click or use the system tray icon to toggle effects, opacity, startup, or exit.</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">How Each Widget Works</h2>
-      <p class="sec-lead">
+      <h2 class="sec-title" data-i18n="how_title">How Each Widget Works</h2>
+      <p class="sec-lead" data-i18n="how_lead">
         Both desktop widgets are built as native Windows applications with transparent, borderless rendering so they blend directly into your desktop without extra frames, background services, or runtime dependencies.
       </p>
       <ul class="doc-list">
-        <li><strong>Desktop Christmas Tree (<code>green-christmas-tree.exe</code>):</strong> Displays a transparent, draggable evergreen tree on top of your desktop or open windows. An 8-frame animated garland cycles softly across the branches while 150 twinkling stars drift downward. Left-click and drag anywhere on the tree to reposition it; your chosen position, opacity, and toggled effects are saved automatically.</li>
-        <li><strong>Cursor Snowflakes Overlay (<code>cursor-snowflakes.exe</code>):</strong> Creates a click-through overlay spanning all connected monitors, so you can work, click, and type normally without interruption. Moving your mouse spawns gentle snowflakes that drift and fade out. An optional holiday countdown in the bottom-right corner tracks days remaining until Western Christmas (Dec 25), New Year (Jan 1), or Julian Christmas (Jan 7).</li>
-        <li><strong>Multi-Monitor &amp; Taskbar Compatibility:</strong> Snowflakes follow your cursor across multiple displays and resolutions while keeping both primary and secondary Windows taskbars visible and accessible.</li>
+        <li data-i18n-html="how_1"><strong>Desktop Christmas Tree (<code>green-christmas-tree.exe</code>):</strong> Displays a transparent, draggable evergreen tree on top of your desktop or open windows. An 8-frame animated garland cycles softly across the branches while 150 twinkling stars drift downward. Left-click and drag anywhere on the tree to reposition it; your chosen position, opacity, and toggled effects are saved automatically.</li>
+        <li data-i18n-html="how_2"><strong>Cursor Snowflakes Overlay (<code>cursor-snowflakes.exe</code>):</strong> Creates a click-through overlay spanning all connected monitors, so you can work, click, and type normally without interruption. Moving your mouse spawns gentle snowflakes that drift and fade out. An optional holiday countdown in the bottom-right corner tracks days remaining until Western Christmas (Dec 25), New Year (Jan 1), or Julian Christmas (Jan 7).</li>
+        <li data-i18n-html="how_3"><strong>Multi-Monitor &amp; Taskbar Compatibility:</strong> Snowflakes follow your cursor across multiple displays and resolutions while keeping both primary and secondary Windows taskbars visible and accessible.</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Controls &amp; Menu Options</h2>
+      <h2 class="sec-title" data-i18n="ctrl_title">Controls &amp; Menu Options</h2>
       <ul class="doc-list">
-        <li><strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its system tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.</li>
-        <li><strong>Cursor Snowflakes:</strong> Right-click or left-click the snowflake system tray icon to choose <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Show, Christmas, New Year, Julian), toggle <strong>Snow</strong>, or adjust transparency from 0% to 90%.</li>
-        <li><strong>Settings &amp; Autostart:</strong> Preferences are stored per-user in the Windows Registry under <code>HKCU\Software\Green Christmas Tree</code> and <code>HKCU\Software\Cursor Snowflakes</code>. Enabling startup adds an entry under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> for your user account only (no administrator privileges required).</li>
+        <li data-i18n-html="ctrl_1"><strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its system tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.</li>
+        <li data-i18n-html="ctrl_2"><strong>Cursor Snowflakes:</strong> Right-click or left-click the snowflake system tray icon to choose <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Show, Christmas, New Year, Julian), toggle <strong>Snow</strong>, or adjust transparency from 0% to 90%.</li>
+        <li data-i18n-html="ctrl_3"><strong>Settings &amp; Autostart:</strong> Preferences are stored per-user in the Windows Registry under <code>HKCU\Software\Green Christmas Tree</code> and <code>HKCU\Software\Cursor Snowflakes</code>. Enabling startup adds an entry under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> for your user account only (no administrator privileges required).</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Installation, SmartScreen &amp; Cleanup</h2>
+      <h2 class="sec-title" data-i18n="inst_title">Installation, SmartScreen &amp; Cleanup</h2>
       <ul class="doc-list">
-        <li><strong>Installer vs. Portable:</strong> Download <code>christmas-widgets-setup.exe</code> if you want a guided Windows setup with checkboxes to pick which widgets to install, create Start Menu and Desktop shortcuts, and optionally register Windows startup. Prefer zero installation? Download standalone <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> directly and run them from any folder.</li>
-        <li><strong>Windows SmartScreen Note:</strong> Because these open-source binaries are not signed with a paid commercial Authenticode certificate, Windows Defender SmartScreen may show a "Windows protected your PC" prompt on first launch. Click <strong>More info</strong> and then <strong>Run anyway</strong> to start the installer or portable app. You can also inspect or compile the full source code yourself on GitHub.</li>
-        <li><strong>Clean Uninstall:</strong> If installed via <code>christmas-widgets-setup.exe</code>, remove both apps anytime from Windows <strong>Installed Apps</strong> (or run <code>Uninstall.exe</code>). The uninstaller deletes the executables, Start Menu and Desktop shortcuts, installer registry keys, and any <code>Run</code> startup entries created for the widgets.</li>
+        <li data-i18n-html="inst_1"><strong>Installer vs. Portable:</strong> Download <code>christmas-widgets-setup.exe</code> if you want a guided Windows setup with checkboxes to pick which widgets to install, create Start Menu and Desktop shortcuts, and optionally register Windows startup. Prefer zero installation? Download standalone <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> directly and run them from any folder.</li>
+        <li data-i18n-html="inst_2"><strong>Windows SmartScreen Note:</strong> Because these open-source binaries are not signed with a paid commercial Authenticode certificate, Windows Defender SmartScreen may show a "Windows protected your PC" prompt on first launch. Click <strong>More info</strong> and then <strong>Run anyway</strong> to start the installer or portable app. You can also inspect or compile the full source code yourself on GitHub.</li>
+        <li data-i18n-html="inst_3"><strong>Clean Uninstall:</strong> If installed via <code>christmas-widgets-setup.exe</code>, remove both apps anytime from Windows <strong>Installed Apps</strong> (or run <code>Uninstall.exe</code>). The uninstaller deletes the executables, Start Menu and Desktop shortcuts, installer registry keys, and any <code>Run</code> startup entries created for the widgets.</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Support</h2>
+      <h2 class="sec-title" data-i18n="sup_title">Support</h2>
       <ul class="doc-list">
-        <li><strong>Supported OS:</strong> Windows 10 &amp; Windows 11 (x64).</li>
-        <li><strong>Bugs &amp; Feedback:</strong> Open an issue on <a href="https://github.com/nneeeooo/christmas-widgets-rs/issues">GitHub Issues</a>.</li>
-        <li><strong>More Work:</strong> Visit <a href="https://andriilytvyn.pp.ua">andriilytvyn.pp.ua</a> for other projects and creatives.</li>
+        <li data-i18n-html="sup_1"><strong>Supported OS:</strong> Windows 10 &amp; Windows 11 (x64).</li>
+        <li data-i18n-html="sup_2"><strong>Bugs &amp; Feedback:</strong> Open an issue on <a href="https://github.com/nneeeooo/christmas-widgets-rs/issues">GitHub Issues</a>.</li>
+        <li data-i18n-html="sup_3"><strong>More Work:</strong> Visit <a href="https://andriilytvyn.pp.ua">andriilytvyn.pp.ua</a> for other projects and creatives.</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Releases &amp; License</h2>
-      <p class="sec-lead">
+      <h2 class="sec-title" data-i18n="rel_title">Releases &amp; License</h2>
+      <p class="sec-lead" data-i18n-html="rel_lead">
         Download <code>christmas-widgets-setup.exe</code> or portable <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> from
         <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases">GitHub Releases</a>.
         Code is licensed under the <a href="https://github.com/nneeeooo/christmas-widgets-rs/blob/main/LICENSE">MIT License</a>;
@@ -483,22 +509,131 @@
 
   <footer>
     <div class="footer-inner">
-      <span>Original sprites and icons in assets/ belong to their respective authors.</span>
-      <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+      <span data-i18n="foot_assets">Original sprites and icons in assets/ belong to their respective authors.</span>
+      <span data-i18n-html="foot_copy">Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
     </div>
   </footer>
 
   <script>
-    const phrases = [
-      "More projects on my website 🐷",
-      "Visit andriilytvyn.pp.ua 👋",
-      "Need motion or AI creatives? Hi! 🎬",
-      "Check out the rest of my work 🚀",
-      "Drop by my website 🐽",
-      "Open for cool projects ✨"
-    ];
-    document.getElementById("pig-bubble").textContent =
-      phrases[Math.floor(Math.random() * phrases.length)];
+    const i18n = {
+      en: {
+        hero_title: "Christmas Widgets for Windows",
+        hero_sub: "Festive desktop Christmas widgets for Windows 10 & Windows 11.",
+        dl_btn: "Download for Windows",
+        apps_title: "Apps",
+        apps_lead: "Pick the Windows installer or run the portable apps directly on Windows 10 & Windows 11 (x64).",
+        card_tree_t: "Desktop Christmas Tree",
+        card_tree_p: "Draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.",
+        card_snow_t: "Cursor Snowflakes Overlay",
+        card_snow_p: "Snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.",
+        card_inst_t: "Windows NSIS Installer",
+        card_inst_p: "Choose which widgets to install, create shortcuts, and optionally start them with Windows.",
+        hl_title: "Highlights",
+        hl_1: "<strong>Lightweight &amp; standalone:</strong> Fast native apps with no extra runtimes required.",
+        hl_2: "<strong>Multi-monitor ready:</strong> Smooth across multiple displays while keeping your taskbars visible.",
+        hl_3: "<strong>Easy controls:</strong> Right-click or use the system tray icon to toggle effects, opacity, startup, or exit.",
+        how_title: "How Each Widget Works",
+        how_lead: "Both desktop widgets are built as native Windows applications with transparent, borderless rendering so they blend directly into your desktop without extra frames, background services, or runtime dependencies.",
+        how_1: "<strong>Desktop Christmas Tree (<code>green-christmas-tree.exe</code>):</strong> Displays a transparent, draggable evergreen tree on top of your desktop or open windows. An 8-frame animated garland cycles softly across the branches while 150 twinkling stars drift downward. Left-click and drag anywhere on the tree to reposition it; your chosen position, opacity, and toggled effects are saved automatically.",
+        how_2: "<strong>Cursor Snowflakes Overlay (<code>cursor-snowflakes.exe</code>):</strong> Creates a click-through overlay spanning all connected monitors, so you can work, click, and type normally without interruption. Moving your mouse spawns gentle snowflakes that drift and fade out. An optional holiday countdown in the bottom-right corner tracks days remaining until Western Christmas (Dec 25), New Year (Jan 1), or Julian Christmas (Jan 7).",
+        how_3: "<strong>Multi-Monitor &amp; Taskbar Compatibility:</strong> Snowflakes follow your cursor across multiple displays and resolutions while keeping both primary and secondary Windows taskbars visible and accessible.",
+        ctrl_title: "Controls & Menu Options",
+        ctrl_1: "<strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its system tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.",
+        ctrl_2: "<strong>Cursor Snowflakes:</strong> Right-click or left-click the snowflake system tray icon to choose <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Show, Christmas, New Year, Julian), toggle <strong>Snow</strong>, or adjust transparency from 0% to 90%.",
+        ctrl_3: "<strong>Settings &amp; Autostart:</strong> Preferences are stored per-user in the Windows Registry under <code>HKCU\\Software\\Green Christmas Tree</code> and <code>HKCU\\Software\\Cursor Snowflakes</code>. Enabling startup adds an entry under <code>HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run</code> for your user account only (no administrator privileges required).",
+        inst_title: "Installation, SmartScreen & Cleanup",
+        inst_1: "<strong>Installer vs. Portable:</strong> Download <code>christmas-widgets-setup.exe</code> if you want a guided Windows setup with checkboxes to pick which widgets to install, create Start Menu and Desktop shortcuts, and optionally register Windows startup. Prefer zero installation? Download standalone <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> directly and run them from any folder.",
+        inst_2: "<strong>Windows SmartScreen Note:</strong> Because these open-source binaries are not signed with a paid commercial Authenticode certificate, Windows Defender SmartScreen may show a \"Windows protected your PC\" prompt on first launch. Click <strong>More info</strong> and then <strong>Run anyway</strong> to start the installer or portable app. You can also inspect or compile the full source code yourself on GitHub.",
+        inst_3: "<strong>Clean Uninstall:</strong> If installed via <code>christmas-widgets-setup.exe</code>, remove both apps anytime from Windows <strong>Installed Apps</strong> (or run <code>Uninstall.exe</code>). The uninstaller deletes the executables, Start Menu and Desktop shortcuts, installer registry keys, and any <code>Run</code> startup entries created for the widgets.",
+        sup_title: "Support",
+        sup_1: "<strong>Supported OS:</strong> Windows 10 &amp; Windows 11 (x64).",
+        sup_2: "<strong>Bugs &amp; Feedback:</strong> Open an issue on <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/issues\">GitHub Issues</a>.",
+        sup_3: "<strong>More Work:</strong> Visit <a href=\"https://andriilytvyn.pp.ua\">andriilytvyn.pp.ua</a> for other projects and creatives.",
+        rel_title: "Releases & License",
+        rel_lead: "Download <code>christmas-widgets-setup.exe</code> or portable <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> from <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/releases\">GitHub Releases</a>. Code is licensed under the <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/blob/main/LICENSE\">MIT License</a>; original sprites and icons belong to their respective authors.",
+        foot_assets: "Original sprites and icons in assets/ belong to their respective authors.",
+        foot_copy: "Code: MIT © 2026 <a href=\"https://andriilytvyn.pp.ua\">Andrii Lytvyn</a>",
+        phrases: [
+          "More projects on my website 🐷",
+          "Visit andriilytvyn.pp.ua 👋",
+          "Need motion or AI creatives? Hi! 🎬",
+          "Check out the rest of my work 🚀",
+          "Drop by my website 🐽",
+          "Open for cool projects ✨"
+        ]
+      },
+      uk: {
+        hero_title: "Різдвяні віджети для Windows",
+        hero_sub: "Святкові віджети для робочого столу Windows 10 та Windows 11.",
+        dl_btn: "Завантажити для Windows",
+        apps_title: "Програми",
+        apps_lead: "Встановіть через інсталятор або запускайте портативні версії напряму на Windows 10 та Windows 11 (x64).",
+        card_tree_t: "Різдвяна ялинка",
+        card_tree_p: "Перетягувана ялинка на робочому столі з анімованою гірляндою, падаючими зірочками, прозорістю та режимом поверх вікон.",
+        card_snow_t: "Сніжинки за курсором",
+        card_snow_p: "Сніжинки слідують за курсором на всіх моніторах, зворотний відлік до свят (Різдво, Новий рік, 7 січня) та налаштування швидкості.",
+        card_inst_t: "Інсталятор Windows (NSIS)",
+        card_inst_p: "Вибір потрібних віджетів, створення ярликів та опціональний автозапуск разом із Windows.",
+        hl_title: "Переваги",
+        hl_1: "<strong>Легкі та автономні:</strong> Швидкі нативні програми без додаткових середовищ виконання.",
+        hl_2: "<strong>Кілька моніторів:</strong> Плавно працюють на всіх екранах і не приховують панель завдань.",
+        hl_3: "<strong>Зручне керування:</strong> Правий клік або іконка в треї для ефектів, прозорості, автозапуску та виходу.",
+        how_title: "Як працюють віджети",
+        how_lead: "Обидва віджети створені як нативні програми Windows із прозорим безрамковим рендерингом, тому вони органічно виглядають на робочому столі без зайвих вікон чи фонових сервісів.",
+        how_1: "<strong>Різдвяна ялинка (<code>green-christmas-tree.exe</code>):</strong> Показує прозору ялинку поверх робочого столу або вікон. 8-кадрова гірлянда плавно мерехтить, а 150 зірочок падають донизу. Перетягніть ялинку лівою кнопкою миші в будь-яке місце - позиція, прозорість і параметри зберігаються автоматично.",
+        how_2: "<strong>Сніжинки за курсором (<code>cursor-snowflakes.exe</code>):</strong> Створює прозорий для кліків шар на всіх підключених моніторах, не заважаючи роботі. Рух миші створює сніжинки, які плавно падають і зникають. У правому нижньому куті можна увімкнути відлік днів до Різдва (25 грудня), Нового року (1 січня) або 7 січня.",
+        how_3: "<strong>Сумісність із кількома моніторами:</strong> Сніжинки працюють на всіх дисплеях з різною роздільною здатністю, зберігаючи видимими основну та додаткові панелі завдань.",
+        ctrl_title: "Керування та меню",
+        ctrl_1: "<strong>Різдвяна ялинка:</strong> Перетягуйте ялинку мишею. Правий клік по ялинці або іконці в треї відкриває меню: <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong> та <strong>Start when I start Windows</strong>.",
+        ctrl_2: "<strong>Сніжинки за курсором:</strong> Лівий або правий клік по іконці сніжинки в треї дозволяє змінити <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), <strong>Countdown</strong> (Show, Christmas, New Year, Julian), <strong>Snow</strong> або прозорість від 0% до 90%.",
+        ctrl_3: "<strong>Налаштування та автозапуск:</strong> Параметри зберігаються в реєстрі користувача <code>HKCU\\Software\\Green Christmas Tree</code> та <code>HKCU\\Software\\Cursor Snowflakes</code>. Автозапуск додається в <code>HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run</code> без прав адміністратора.",
+        inst_title: "Встановлення, SmartScreen та видалення",
+        inst_1: "<strong>Інсталятор чи портативна версія:</strong> Оберіть <code>christmas-widgets-setup.exe</code> для встановлення з чекбоксами, ярликами та автозапуском. Або завантажте портативні <code>green-christmas-tree.exe</code> та <code>cursor-snowflakes.exe</code> і запускайте з будь-якої папки.",
+        inst_2: "<strong>Примітка про Windows SmartScreen:</strong> Оскільки відкриті бінарники не мають платного комерційного підпису, Windows Defender SmartScreen може показати попередження під час першого запуску. Натисніть <strong>Додатково</strong> (More info) -> <strong>Виконати в будь-якому разі</strong> (Run anyway).",
+        inst_3: "<strong>Чисте видалення:</strong> Видаліть програми через <strong>Інстальовані програми</strong> Windows або <code>Uninstall.exe</code> - інсталятор прибере файли, ярлики та записи автозапуску.",
+        sup_title: "Підтримка",
+        sup_1: "<strong>Підтримувані ОС:</strong> Windows 10 та Windows 11 (x64).",
+        sup_2: "<strong>Помилки та пропозиції:</strong> Створіть issue на <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/issues\">GitHub Issues</a>.",
+        sup_3: "<strong>Інші проєкти:</strong> Завітайте на <a href=\"https://andriilytvyn.pp.ua\">andriilytvyn.pp.ua</a>.",
+        rel_title: "Релізи та ліцензія",
+        rel_lead: "Завантажуйте <code>christmas-widgets-setup.exe</code> або портативні <code>green-christmas-tree.exe</code> та <code>cursor-snowflakes.exe</code> на <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/releases\">GitHub Releases</a>. Код поширюється за ліцензією <a href=\"https://github.com/nneeeooo/christmas-widgets-rs/blob/main/LICENSE\">MIT</a>; оригінальні спрайти та іконки належать їхнім авторам.",
+        foot_assets: "Оригінальні спрайти та іконки в assets/ належать їхнім авторам.",
+        foot_copy: "Код: MIT © 2026 <a href=\"https://andriilytvyn.pp.ua\">Andrii Lytvyn</a>",
+        phrases: [
+          "Більше проєктів на моєму сайті 🐷",
+          "Завітай на andriilytvyn.pp.ua 👋",
+          "Потрібен моушн чи AI-креативи? Пиши! 🎬",
+          "Глянь інші мої роботи 🚀",
+          "Заходь на сайт 🐽",
+          "Відкритий до цікавих проєктів ✨"
+        ]
+      }
+    };
+
+    const setLang = (lang) => {
+      const t = i18n[lang] || i18n.en;
+      document.documentElement.lang = lang;
+      localStorage.setItem("cw_lang", lang);
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (t[k] !== undefined) el.textContent = t[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.dataset.i18nHtml;
+        if (t[k] !== undefined) el.innerHTML = t[k];
+      });
+      document.getElementById("pig-bubble").textContent =
+        t.phrases[Math.floor(Math.random() * t.phrases.length)];
+    };
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+    const saved = localStorage.getItem("cw_lang");
+    setLang(saved === "uk" ? "uk" : "en");
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const c = document.getElementById("snow-canvas");
