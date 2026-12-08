@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check and build release binaries
+        run: |
+          cargo check --workspace
+          cargo build --release --workspace
+
+      - name: Build NSIS installer
+        shell: pwsh
+        run: |
+          $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          if (!(Test-Path $makensis)) { choco install nsis -y --no-progress }
+          & $makensis installer\christmas-widgets.nsi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: christmas-widgets-windows
+          path: |
+            target/release/green-christmas-tree.exe
+            target/release/cursor-snowflakes.exe
+            installer/christmas-widgets-setup.exe
