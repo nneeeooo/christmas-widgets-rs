@@ -119,16 +119,6 @@
     }
     .card h2 svg { color: var(--muted); flex-shrink: 0; }
     .card p { margin: 0; color: var(--muted); font-size: 0.875rem; }
-    .code {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--muted-bg);
-      padding: 16px 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.825rem;
-      color: var(--text);
-      overflow-x: auto;
-    }
     .piggie-box {
       margin-top: 28px;
       display: flex;
@@ -245,9 +235,6 @@
         <p>Per-user installer with component checkboxes, optional startup registration, and Per-Monitor V2 DPI manifest.</p>
       </div>
     </section>
-
-    <pre class="code">cargo build --release
-&amp; "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi</pre>
 
     <div class="piggie-box">
       <button class="piggie-btn" id="piggie-btn" type="button" title="Click for another line">🐷</button>
