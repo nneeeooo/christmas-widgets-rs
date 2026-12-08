@@ -5,7 +5,7 @@
 <h1 align="center">Christmas Widgets — Rust</h1>
 
 <p align="center">
-  Lightweight native Windows desktop widgets recreated in Rust from classic Delphi originals.
+  Native Windows desktop Christmas widgets recreated in Rust.
 </p>
 
 <p align="center">
@@ -16,56 +16,26 @@
 
 ---
 
-## What's inside
+## Apps
 
-- **Green Christmas Tree** (`green-christmas-tree.exe`): Borderless layered PNG tree (`200×310`) with an 8-frame animated garland, 150 falling twinkling stars, smooth drag, opacity (`0%`–`90%`), always-on-top, system tray menu, and HKCU persistence.
-- **Cursor Snowflakes** (`cursor-snowflakes.exe`): Click-through multi-monitor overlay (`SM_*VIRTUALSCREEN`) that spawns snowflakes around the cursor (`GetCursorPos`), renders a holiday countdown (`Christmas`, `New Year`, `Julian`), and exposes speed, opacity, and tray controls.
-- **NSIS Installer** (`christmas-widgets-setup.exe`): Per-user installer with component checkboxes (`Green Christmas Tree`, `Cursor Snowflakes`, `Desktop Shortcuts`, `Start with Windows`), Per-Monitor V2 DPI manifest, and uninstaller.
+- **Green Christmas Tree** (`green-christmas-tree.exe`) — draggable desktop tree with garland, 150 twinkling stars, opacity, always-on-top, tray menu, and autostart.
+- **Cursor Snowflakes** (`cursor-snowflakes.exe`) — click-through multi-monitor cursor snowflakes, holiday countdown (`Christmas`, `New Year`, `Julian`), speed, opacity, and tray menu.
+- **Installer** (`christmas-widgets-setup.exe`) — NSIS installer with component checkboxes and `Start with Windows` option.
 
-## Stack
-
-| Layer     | Choice                                                                 |
-| --------- | ---------------------------------------------------------------------- |
-| Language  | Rust (`edition = "2021"`, `windows_subsystem = "windows"`)             |
-| Win32     | `windows-sys` (`UpdateLayeredWindow`, `Shell_NotifyIconW`, `Reg*`)     |
-| Graphics  | `png` crate decoded to premultiplied BGRA DIB sections                 |
-| DPI       | `SetProcessDpiAwarenessContext(PER_MONITOR_AWARE_V2)`                  |
-| Packaging | NSIS 3 (`MUI2`, `Unicode True`, `ManifestDPIAwareness PerMonitorV2`)   |
-| CI / CD   | GitHub Actions (`windows-latest` build + automated `v*` tag releases)  |
-
-## Structure
-
-```text
-crates/widget-core           — shared Win32 layered renderer, PNG loader, DPI, tray, menu, registry
-crates/green-christmas-tree  — desktop Christmas tree widget
-crates/cursor-snowflakes     — multi-monitor cursor snowflakes & countdown overlay
-assets/                      — extracted PNG sprites and multi-resolution .ico files
-installer/                   — NSIS installer script and icon
-.github/workflows/           — CI build and tag-based GitHub Release workflows
-```
-
-## Getting started
+## Build
 
 ```powershell
 cargo build --release
 & "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi
 ```
 
-Outputs land in `target\release\*.exe` and `installer\christmas-widgets-setup.exe`.
-
-## Commands
-
-| Command                                                                  | What it does                         |
-| ------------------------------------------------------------------------ | ------------------------------------ |
-| `cargo check --workspace`                                                | Type-check all crates                |
-| `cargo build --release --workspace`                                      | Build optimized Windows binaries     |
-| `& "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi` | Build `christmas-widgets-setup.exe` |
+Outputs: `target\release\*.exe` and `installer\christmas-widgets-setup.exe`.
 
 ## Releases
 
-Pushing a `v*` tag (for example `git tag v0.1.1; git push origin v0.1.1`) triggers [release.yml](.github/workflows/release.yml) and attaches `green-christmas-tree.exe`, `cursor-snowflakes.exe`, and `christmas-widgets-setup.exe` to a new GitHub Release.
+Push a `v*` tag (`git tag v0.1.2; git push origin v0.1.2`) to build and publish a GitHub Release automatically.
 
 ## License
 
-Code is licensed under the [MIT License](./LICENSE) — Copyright © 2026 Andrii Lytvyn.  
+Code: [MIT](./LICENSE) © 2026 Andrii Lytvyn.  
 Original sprites and icons in `assets/` belong to their respective authors.
