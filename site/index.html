@@ -59,10 +59,22 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
-    .tags img { height: 20px; width: auto; display: block; margin: 0; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+    }
     .hero img { display: block; margin: 0 auto 20px; width: 96px; height: auto; }
     h1 {
       margin: 0 0 12px;
@@ -209,9 +221,34 @@
   <main>
     <section class="hero">
       <div class="tags">
-        <img src="https://img.shields.io/badge/Rust-2b2b2b?style=flat&logo=rust&logoColor=DEA584" alt="Rust">
-        <img src="win32-badge.svg" alt="Win32 API">
-        <img src="https://img.shields.io/badge/NSIS_Installer-2b2b2b?style=flat&logo=nsis&logoColor=white" alt="NSIS Installer">
+        <span class="tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DEA584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-2.9-7.1-2.1 2.1M7 17l-2.1 2.1m0-14.2L7 7m10 10 2.1 2.1"/>
+          </svg>
+          Rust
+        </span>
+        <span class="tag">
+          <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="0" y="0" width="5.5" height="5.5" fill="#F25022"/>
+            <rect x="6.5" y="0" width="5.5" height="5.5" fill="#7FBA00"/>
+            <rect x="0" y="6.5" width="5.5" height="5.5" fill="#00A4EF"/>
+            <rect x="6.5" y="6.5" width="5.5" height="5.5" fill="#FFB900"/>
+          </svg>
+          Win32 API
+        </span>
+        <span class="tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+          </svg>
+          Per-Monitor V2
+        </span>
+        <span class="tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+            <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+          </svg>
+          NSIS
+        </span>
       </div>
       <img src="tree.png" alt="Green Christmas Tree">
       <h1>Christmas Widgets</h1>
