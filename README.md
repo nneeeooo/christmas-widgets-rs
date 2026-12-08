@@ -5,7 +5,7 @@
 <h1 align="center">christmas-widgets-rs</h1>
 
 <p align="center">
-  Native Windows desktop Christmas widgets recreated in Rust.
+  Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.
   <br />
   <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest"><strong>Download</strong></a>
   ·
@@ -22,23 +22,32 @@
 
 ## Apps
 
-Supports **Windows 10 & Windows 11 (x64)** with multi-monitor support.
+- **Green Christmas Tree** (`green-christmas-tree.exe`) — draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.
+- **Cursor Snowflakes** (`cursor-snowflakes.exe`) — snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.
+- **Windows Installer** (`christmas-widgets-setup.exe`) — choose which widgets to install and optionally start them with Windows.
 
-- **Green Christmas Tree** (`green-christmas-tree.exe`) — draggable layered tree, garland, 150 twinkling stars, opacity, always-on-top, tray menu.
-- **Cursor Snowflakes** (`cursor-snowflakes.exe`) — click-through multi-monitor cursor snowflakes, holiday countdown, speed, opacity, tray menu.
-- **NSIS Installer** (`christmas-widgets-setup.exe`) — component checkboxes and `Start with Windows` option.
+## Highlights
 
-## Quick Start
+- **Lightweight & standalone:** Fast native apps with no extra runtimes required.
+- **Multi-monitor ready:** Smooth across multiple displays while keeping your taskbars visible.
+- **Easy controls:** Right-click or use the system tray icon to toggle effects, opacity, startup, or exit.
+
+## Support
+
+- **Supported OS:** Windows 10 &amp; Windows 11 (x64)
+- **Bugs &amp; Feedback:** [GitHub Issues](https://github.com/nneeeooo/christmas-widgets-rs/issues)
+- **More Work:** [andriilytvyn.pp.ua](https://andriilytvyn.pp.ua)
+
+## Releases
+
+Download `christmas-widgets-setup.exe` or portable `green-christmas-tree.exe` / `cursor-snowflakes.exe` from [GitHub Releases](https://github.com/nneeeooo/christmas-widgets-rs/releases).
+
+## Build
 
 ```powershell
 cargo build --release
 & "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi
 ```
-
-## Releases
-
-Push a `v*` tag (`git tag v0.1.2; git push origin v0.1.2`) to build and publish a GitHub Release.  
-Standalone `green-christmas-tree.exe` and `cursor-snowflakes.exe` release builds are portable (no installation required).
 
 ## License
 
