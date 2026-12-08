@@ -1,0 +1,8 @@
+[package]
+name = "widget-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+png.workspace = true
+windows-sys.workspace = true
