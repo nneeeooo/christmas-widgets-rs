@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christmas Widgets - Desktop Christmas Tree &amp; Cursor Snowflakes for Windows</title>
+  <title>Christmas Widgets - Tree &amp; Snowflakes for Windows</title>
   <meta name="description" content="Festive desktop Christmas widgets for Windows 10 and Windows 11: animated Christmas tree with twinkling stars and multi-monitor cursor snowflakes.">
   <meta name="keywords" content="christmas tree desktop widget, cursor snowflakes, windows 11 christmas widget, windows 10 christmas tree, desktop snow">
   <meta name="author" content="Andrii Lytvyn">
@@ -27,23 +27,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Christmas Widgets",
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "DesktopEnhancementApplication",
-    "url": "https://nneeeooo.github.io/christmas-widgets-rs/",
-    "downloadUrl": "https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-setup.exe",
-    "image": "https://nneeeooo.github.io/christmas-widgets-rs/tree.png",
-    "author": {
-      "@type": "Person",
-      "name": "Andrii Lytvyn",
-      "url": "https://andriilytvyn.pp.ua"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://nneeeooo.github.io/christmas-widgets-rs/#webpage",
+        "url": "https://nneeeooo.github.io/christmas-widgets-rs/",
+        "name": "Christmas Widgets - Tree & Snowflakes for Windows",
+        "description": "Festive desktop Christmas widgets for Windows 10 and Windows 11: animated Christmas tree with twinkling stars and multi-monitor cursor snowflakes.",
+        "isPartOf": {
+          "@id": "https://nneeeooo.github.io/christmas-widgets-rs/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nneeeooo.github.io/christmas-widgets-rs/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nneeeooo.github.io/christmas-widgets-rs/#app",
+        "name": "Christmas Widgets",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "url": "https://nneeeooo.github.io/christmas-widgets-rs/",
+        "downloadUrl": "https://github.com/nneeeooo/christmas-widgets-rs/releases/latest",
+        "image": "https://nneeeooo.github.io/christmas-widgets-rs/tree.png",
+        "author": {
+          "@type": "Person",
+          "name": "Andrii Lytvyn",
+          "url": "https://andriilytvyn.pp.ua"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   }
   </script>
   <style>
@@ -328,7 +354,7 @@
       <h1>Christmas Widgets</h1>
       <p class="sub">Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-setup.exe">
+        <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
           </svg>
@@ -380,6 +406,23 @@
         <li><strong>Lightweight &amp; standalone:</strong> Fast native apps with no extra runtimes required.</li>
         <li><strong>Multi-monitor ready:</strong> Smooth across multiple displays while keeping your taskbars visible.</li>
         <li><strong>Easy controls:</strong> Right-click or use the system tray icon to toggle effects, opacity, startup, or exit.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Controls &amp; Options</h2>
+      <ul class="doc-list">
+        <li><strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.</li>
+        <li><strong>Cursor Snowflakes:</strong> Right-click or left-click the tray icon to set <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Christmas, New Year, Julian), or adjust transparency.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">FAQ</h2>
+      <ul class="doc-list">
+        <li><strong>Installer vs. portable:</strong> Use <code>christmas-widgets-setup.exe</code> to pick which widgets to install, add Start Menu/Desktop shortcuts, and optionally enable Windows startup. Or download <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> to run with no setup.</li>
+        <li><strong>Multi-monitor support:</strong> Snowflakes follow your cursor across all connected displays while keeping primary and secondary taskbars visible.</li>
+        <li><strong>Uninstalling:</strong> Remove via Windows Installed Apps or run <code>Uninstall.exe</code>; startup entries are cleaned up automatically.</li>
       </ul>
     </section>
 
