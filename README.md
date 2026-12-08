@@ -10,11 +10,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-2b2b2b?style=flat&logo=rust&logoColor=DEA584" alt="Rust">
-  <img src="https://img.shields.io/badge/Win32_API-2b2b2b?style=flat&logo=windows&logoColor=0078D4" alt="Win32 API">
-  <img src="https://img.shields.io/badge/DPI-PerMonitorV2-2b2b2b?style=flat" alt="PerMonitorV2">
-  <img src="https://img.shields.io/badge/NSIS-Installer-2b2b2b?style=flat" alt="NSIS">
-  <img src="https://img.shields.io/badge/GitHub_Actions-2b2b2b?style=flat&logo=githubactions&logoColor=2088FF" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/License-MIT-2b2b2b?style=flat" alt="MIT License">
+  <img src="https://img.shields.io/badge/Win32_API-2b2b2b?style=flat&logo=microsoft&logoColor=00A4EF" alt="Win32 API">
+  <img src="https://img.shields.io/badge/NSIS-Installer-2b2b2b?style=flat&logo=nsis&logoColor=white" alt="NSIS">
 </p>
 
 ---
