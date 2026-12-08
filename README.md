@@ -67,4 +67,5 @@ Pushing a `v*` tag (for example `git tag v0.1.1; git push origin v0.1.1`) trigge
 
 ## License
 
-[MIT License](./LICENSE) — Copyright © 2026 Andrii Lytvyn.
+Code is licensed under the [MIT License](./LICENSE) — Copyright © 2026 Andrii Lytvyn.  
+Original sprites and icons in `assets/` belong to their respective authors.
