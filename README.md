@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-2b2b2b?style=flat&logo=rust&logoColor=DEA584" alt="Rust">
   <img src="docs/win32-badge.svg" alt="Win32 API">
-  <img src="https://img.shields.io/badge/NSIS_Installer-2b2b2b?style=flat&logo=nsis&logoColor=E85C2A" alt="NSIS Installer">
+  <img src="https://img.shields.io/badge/NSIS_Installer-2b2b2b?style=flat&logo=nsis&logoColor=white" alt="NSIS Installer">
 </p>
 
 ---
