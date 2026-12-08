@@ -1,0 +1,4 @@
+/target/
+/installer/*.exe
+**/*.rs.bk
+*.pdb
