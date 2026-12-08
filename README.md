@@ -5,7 +5,7 @@
 <h1 align="center">christmas-widgets-rs</h1>
 
 <p align="center">
-  Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.
+  Festive desktop Christmas widgets for Windows 10/11 and macOS (Intel &amp; Apple Silicon).
   <br />
   <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest"><strong>Download</strong></a>
   ·
@@ -36,13 +36,13 @@
 
 ## Support
 
-- **Supported OS:** Windows 10 &amp; Windows 11 (x64)
+- **Supported OS:** Windows 10 &amp; Windows 11 (x64), macOS (Intel `x86_64` &amp; Apple Silicon `arm64`)
 - **Bugs &amp; Feedback:** [GitHub Issues](https://github.com/nneeeooo/christmas-widgets-rs/issues)
 - **More Work:** [andriilytvyn.pp.ua](https://andriilytvyn.pp.ua)
 
 ## Releases
 
-Download `christmas-widgets-setup.exe` or portable `green-christmas-tree.exe` / `cursor-snowflakes.exe` from [GitHub Releases](https://github.com/nneeeooo/christmas-widgets-rs/releases).
+Download `christmas-widgets-setup.exe`, portable Windows EXEs, or `christmas-widgets-macos-arm64.zip` / `christmas-widgets-macos-x86_64.zip` from [GitHub Releases](https://github.com/nneeeooo/christmas-widgets-rs/releases).
 
 ## Build
 
