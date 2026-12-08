@@ -22,11 +22,11 @@
 
 ## Apps
 
-Supports **Windows 10 & Windows 11 (x64)** with Per-Monitor V2 DPI scaling and multi-monitor support.
+Supports **Windows 10 & Windows 11 (x64)** with multi-monitor support.
 
 - **Green Christmas Tree** (`green-christmas-tree.exe`) — draggable layered tree, garland, 150 twinkling stars, opacity, always-on-top, tray menu.
 - **Cursor Snowflakes** (`cursor-snowflakes.exe`) — click-through multi-monitor cursor snowflakes, holiday countdown, speed, opacity, tray menu.
-- **NSIS Installer** (`christmas-widgets-setup.exe`) — component checkboxes, `Start with Windows` option, Per-Monitor V2 DPI manifest.
+- **NSIS Installer** (`christmas-widgets-setup.exe`) — component checkboxes and `Start with Windows` option.
 
 ## Quick Start
 
