@@ -9,6 +9,8 @@
   <br />
   <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest"><strong>Download</strong></a>
   ·
+  <a href="https://nneeeooo.github.io/christmas-widgets-rs/">Website</a>
+  ·
   <a href="https://github.com/nneeeooo/christmas-widgets-rs/issues">Report Bug</a>
   ·
   <a href="./LICENSE">License</a>

@@ -365,7 +365,7 @@
           NSIS Installer
         </span>
       </div>
-      <h1>Christmas Widgets</h1>
+      <h1>Christmas Widgets for Windows</h1>
       <p class="sub">Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">
@@ -387,7 +387,7 @@
               <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/>
               <path d="M12 22v-3"/>
             </svg>
-            Green Christmas Tree
+            Desktop Christmas Tree
           </h2>
           <p>Draggable desktop tree with an animated garland, falling twinkling stars, adjustable opacity, and always-on-top mode.</p>
         </div>
@@ -397,7 +397,7 @@
               <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
               <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
             </svg>
-            Cursor Snowflakes
+            Cursor Snowflakes Overlay
           </h2>
           <p>Snowflakes following your cursor across all monitors, holiday countdown (Christmas, New Year, Julian), and speed/opacity controls.</p>
         </div>
@@ -407,7 +407,7 @@
               <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
               <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
             </svg>
-            Windows Installer
+            Windows NSIS Installer
           </h2>
           <p>Choose which widgets to install, create shortcuts, and optionally start them with Windows.</p>
         </div>
@@ -424,19 +424,32 @@
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">Controls &amp; Options</h2>
+      <h2 class="sec-title">How Each Widget Works</h2>
+      <p class="sec-lead">
+        Both desktop widgets are built as native Windows applications with transparent, borderless rendering so they blend directly into your desktop without extra frames, background services, or runtime dependencies.
+      </p>
       <ul class="doc-list">
-        <li><strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.</li>
-        <li><strong>Cursor Snowflakes:</strong> Right-click or left-click the tray icon to set <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Christmas, New Year, Julian), or adjust transparency.</li>
+        <li><strong>Desktop Christmas Tree (<code>green-christmas-tree.exe</code>):</strong> Displays a transparent, draggable evergreen tree on top of your desktop or open windows. An 8-frame animated garland cycles softly across the branches while 150 twinkling stars drift downward. Left-click and drag anywhere on the tree to reposition it; your chosen position, opacity, and toggled effects are saved automatically.</li>
+        <li><strong>Cursor Snowflakes Overlay (<code>cursor-snowflakes.exe</code>):</strong> Creates a click-through overlay spanning all connected monitors, so you can work, click, and type normally without interruption. Moving your mouse spawns gentle snowflakes that drift and fade out. An optional holiday countdown in the bottom-right corner tracks days remaining until Western Christmas (Dec 25), New Year (Jan 1), or Julian Christmas (Jan 7).</li>
+        <li><strong>Multi-Monitor &amp; Taskbar Compatibility:</strong> Snowflakes follow your cursor across multiple displays and resolutions while keeping both primary and secondary Windows taskbars visible and accessible.</li>
       </ul>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title">FAQ</h2>
+      <h2 class="sec-title">Controls &amp; Menu Options</h2>
       <ul class="doc-list">
-        <li><strong>Installer vs. portable:</strong> Use <code>christmas-widgets-setup.exe</code> to pick which widgets to install, add Start Menu/Desktop shortcuts, and optionally enable Windows startup. Or download <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> to run with no setup.</li>
-        <li><strong>Multi-monitor support:</strong> Snowflakes follow your cursor across all connected displays while keeping primary and secondary taskbars visible.</li>
-        <li><strong>Uninstalling:</strong> Remove via Windows Installed Apps or run <code>Uninstall.exe</code>; startup entries are cleaned up automatically.</li>
+        <li><strong>Green Christmas Tree:</strong> Drag anywhere on the tree to move it. Right-click the tree or its system tray icon to toggle <strong>Stars</strong>, <strong>Garland</strong>, <strong>Transparent (0%-90%)</strong>, <strong>Always OnTop</strong>, or <strong>Start when I start Windows</strong>.</li>
+        <li><strong>Cursor Snowflakes:</strong> Right-click or left-click the snowflake system tray icon to choose <strong>Speed of snowflakes</strong> (Slow, Normal, Fast, Quickly), switch the <strong>Countdown</strong> target (Show, Christmas, New Year, Julian), toggle <strong>Snow</strong>, or adjust transparency from 0% to 90%.</li>
+        <li><strong>Settings &amp; Autostart:</strong> Preferences are stored per-user in the Windows Registry under <code>HKCU\Software\Green Christmas Tree</code> and <code>HKCU\Software\Cursor Snowflakes</code>. Enabling startup adds an entry under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> for your user account only (no administrator privileges required).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Installation, SmartScreen &amp; Cleanup</h2>
+      <ul class="doc-list">
+        <li><strong>Installer vs. Portable:</strong> Download <code>christmas-widgets-setup.exe</code> if you want a guided Windows setup with checkboxes to pick which widgets to install, create Start Menu and Desktop shortcuts, and optionally register Windows startup. Prefer zero installation? Download standalone <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> directly and run them from any folder.</li>
+        <li><strong>Windows SmartScreen Note:</strong> Because these open-source binaries are not signed with a paid commercial Authenticode certificate, Windows Defender SmartScreen may show a "Windows protected your PC" prompt on first launch. Click <strong>More info</strong> and then <strong>Run anyway</strong> to start the installer or portable app. You can also inspect or compile the full source code yourself on GitHub.</li>
+        <li><strong>Clean Uninstall:</strong> If installed via <code>christmas-widgets-setup.exe</code>, remove both apps anytime from Windows <strong>Installed Apps</strong> (or run <code>Uninstall.exe</code>). The uninstaller deletes the executables, Start Menu and Desktop shortcuts, installer registry keys, and any <code>Run</code> startup entries created for the widgets.</li>
       </ul>
     </section>
 
