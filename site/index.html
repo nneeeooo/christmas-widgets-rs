@@ -3,92 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christmas Widgets — Rust</title>
+  <title>christmas-widgets-rs</title>
   <style>
     :root {
-      --bg: #0b1117;
-      --card: #131c26;
-      --border: #233142;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #2ea043;
-      --accent-hover: #3fb950;
+      --bg: #09090b;
+      --card: #09090b;
+      --muted-bg: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #132233 0%, var(--bg) 60%);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 780px;
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+    }
+    .nav {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 56px 20px 64px;
-      text-align: center;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
     }
-    .hero-img { width: 130px; height: auto; image-rendering: auto; }
-    h1 { margin: 16px 0 8px; font-size: 2.2rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
-    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+    .brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    main { max-width: 960px; margin: 0 auto; padding: 64px 24px 80px; }
+    .hero { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero img { display: block; margin: 0 auto 20px; width: 96px; height: auto; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .btn {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
       border: 1px solid var(--border);
       color: var(--text);
-      background: var(--card);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.primary:hover { background: var(--accent-hover); }
-    .btn:hover { border-color: #3d5169; }
+    .btn:hover { background: var(--muted-bg); }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn.primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-      text-align: left;
+      margin-bottom: 32px;
     }
     .card {
-      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 20px;
+      background: var(--card);
     }
-    .card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+    .card h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+    .code {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--muted-bg);
+      padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.825rem;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
     footer a { color: var(--text); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main>
-    <img class="hero-img" src="tree.png" alt="Green Christmas Tree">
-    <h1>Christmas Widgets — Rust</h1>
-    <p class="sub">Lightweight native Windows desktop Christmas widgets recreated in Rust from classic Delphi originals.</p>
-
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">Download Latest Release</a>
-      <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs">View on GitHub</a>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">christmas-widgets-rs</a>
+      <div class="nav-links">
+        <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">Releases</a>
+        <a href="https://github.com/nneeeooo/christmas-widgets-rs">GitHub</a>
+      </div>
     </div>
+  </header>
 
-    <div class="grid">
+  <main>
+    <section class="hero">
+      <div class="pill">Rust · Win32 API · Per-Monitor V2</div>
+      <img src="tree.png" alt="Green Christmas Tree">
+      <h1>Christmas Widgets</h1>
+      <p class="sub">Lightweight native Windows desktop Christmas widgets recreated in Rust.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">Download Release</a>
+        <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs">Source Code</a>
+      </div>
+    </section>
+
+    <section class="grid">
       <div class="card">
         <h2>Green Christmas Tree</h2>
-        <p>Draggable layered PNG tree with 8-frame animated garland, 150 twinkling falling stars, opacity control, always-on-top, system tray menu, and Per-Monitor V2 DPI awareness.</p>
+        <p>Draggable layered tree with 8-frame garland, 150 twinkling stars, opacity, always-on-top, and tray menu.</p>
       </div>
       <div class="card">
         <h2>Cursor Snowflakes</h2>
-        <p>Click-through multi-monitor overlay that spawns snowflakes around the cursor, displays a holiday countdown (Christmas, New Year, Julian), and keeps the secondary taskbar visible.</p>
+        <p>Click-through multi-monitor cursor snowflakes, holiday countdown, speed/opacity controls, and tray menu.</p>
       </div>
-    </div>
+      <div class="card">
+        <h2>NSIS Installer</h2>
+        <p>Per-user installer with component checkboxes, optional startup registration, and Per-Monitor V2 DPI manifest.</p>
+      </div>
+    </section>
+
+    <pre class="code">cargo build --release
+&amp; "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi</pre>
 
     <footer>
-      Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a> · Original sprites and icons belong to their respective authors.
+      <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+      <span>Original sprites and icons in assets/ belong to their respective authors.</span>
     </footer>
   </main>
 </body>
