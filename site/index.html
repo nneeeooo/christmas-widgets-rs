@@ -108,6 +108,43 @@
     .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
     .btn.primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
     .support { margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
+    .doc-section {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-top: 40px;
+    }
+    .doc-section h2.sec-title {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .doc-section p.sec-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .doc-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .doc-list li { margin-bottom: 8px; }
+    .doc-list strong { color: var(--text); font-weight: 500; }
+    .code {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--muted-bg);
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 0;
+    }
+    .doc-section a { color: var(--text); text-decoration: none; }
+    .doc-section a:hover { text-decoration: underline; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -259,37 +296,66 @@
       <p class="support">Supports Windows 10 &amp; Windows 11 (x64) · Per-Monitor V2 DPI · Multi-monitor</p>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h2>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/>
-            <path d="M12 22v-3"/>
-          </svg>
-          Green Christmas Tree
-        </h2>
-        <p>Draggable layered tree with 8-frame garland, 150 twinkling stars, opacity, always-on-top, and tray menu.</p>
+    <section class="doc-section">
+      <h2 class="sec-title">Apps</h2>
+      <p class="sec-lead">Supports Windows 10 &amp; Windows 11 (x64) with Per-Monitor V2 DPI scaling and multi-monitor support.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/>
+              <path d="M12 22v-3"/>
+            </svg>
+            Green Christmas Tree
+          </h2>
+          <p>Draggable layered tree with 8-frame garland, 150 twinkling stars, opacity, always-on-top, and tray menu.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
+              <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
+            </svg>
+            Cursor Snowflakes
+          </h2>
+          <p>Click-through multi-monitor cursor snowflakes, holiday countdown, speed/opacity controls, and tray menu.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+              <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+            </svg>
+            NSIS Installer
+          </h2>
+          <p>Per-user installer with component checkboxes, optional startup registration, and Per-Monitor V2 DPI manifest.</p>
+        </div>
       </div>
-      <div class="card">
-        <h2>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
-            <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
-          </svg>
-          Cursor Snowflakes
-        </h2>
-        <p>Click-through multi-monitor cursor snowflakes, holiday countdown, speed/opacity controls, and tray menu.</p>
-      </div>
-      <div class="card">
-        <h2>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
-            <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
-          </svg>
-          NSIS Installer
-        </h2>
-        <p>Per-user installer with component checkboxes, optional startup registration, and Per-Monitor V2 DPI manifest.</p>
-      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Highlights</h2>
+      <ul class="doc-list">
+        <li><strong>Native Win32:</strong> Premultiplied BGRA <code>UpdateLayeredWindow</code> rendering with zero external runtime dependencies.</li>
+        <li><strong>Multi-monitor &amp; DPI:</strong> Per-Monitor V2 DPI awareness and <code>NonRudeHWND</code> so secondary taskbars stay visible.</li>
+        <li><strong>Tray &amp; Persistence:</strong> Left/right-click tray menus and immediate HKCU registry settings + optional Windows startup.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Build from Source</h2>
+      <pre class="code">cargo build --release
+&amp; "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Releases &amp; License</h2>
+      <p class="sec-lead">
+        Prebuilt binaries and <code>christmas-widgets-setup.exe</code> are published on
+        <a href="https://github.com/nneeeooo/christmas-widgets-rs/releases">GitHub Releases</a>.
+        Source code is licensed under the <a href="https://github.com/nneeeooo/christmas-widgets-rs/blob/main/LICENSE">MIT License</a>;
+        original sprites and icons belong to their respective authors.
+      </p>
     </section>
 
   </main>
