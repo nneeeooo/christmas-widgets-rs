@@ -1,6 +1,8 @@
 fn main() {
-    println!("cargo:rerun-if-changed=../../assets/tree/app.ico");
-    let mut res = winresource::WindowsResource::new();
-    res.set_icon("../../assets/tree/app.ico");
-    res.compile().expect("embed tree icon");
+    if std::env::var_os("CARGO_CFG_WINDOWS").is_some() {
+        println!("cargo:rerun-if-changed=../../assets/tree/app.ico");
+        let mut res = winresource::WindowsResource::new();
+        res.set_icon("../../assets/tree/app.ico");
+        res.compile().expect("embed tree icon");
+    }
 }
