@@ -37,7 +37,8 @@ cargo build --release
 
 ## Releases
 
-Push a `v*` tag (`git tag v0.1.2; git push origin v0.1.2`) to build and publish a GitHub Release.
+Push a `v*` tag (`git tag v0.1.2; git push origin v0.1.2`) to build and publish a GitHub Release.  
+Standalone `green-christmas-tree.exe` and `cursor-snowflakes.exe` release builds are portable (no installation required).
 
 ## License
 
