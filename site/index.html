@@ -108,7 +108,16 @@
       padding: 20px;
       background: var(--card);
     }
-    .card h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 svg { color: var(--muted); flex-shrink: 0; }
     .card p { margin: 0; color: var(--muted); font-size: 0.875rem; }
     .code {
       border: 1px solid var(--border);
@@ -206,15 +215,33 @@
 
     <section class="grid">
       <div class="card">
-        <h2>Green Christmas Tree</h2>
+        <h2>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/>
+            <path d="M12 22v-3"/>
+          </svg>
+          Green Christmas Tree
+        </h2>
         <p>Draggable layered tree with 8-frame garland, 150 twinkling stars, opacity, always-on-top, and tray menu.</p>
       </div>
       <div class="card">
-        <h2>Cursor Snowflakes</h2>
+        <h2>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
+            <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
+          </svg>
+          Cursor Snowflakes
+        </h2>
         <p>Click-through multi-monitor cursor snowflakes, holiday countdown, speed/opacity controls, and tray menu.</p>
       </div>
       <div class="card">
-        <h2>NSIS Installer</h2>
+        <h2>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+            <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+          </svg>
+          NSIS Installer
+        </h2>
         <p>Per-user installer with component checkboxes, optional startup registration, and Per-Monitor V2 DPI manifest.</p>
       </div>
     </section>
