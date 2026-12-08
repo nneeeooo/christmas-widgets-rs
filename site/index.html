@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>christmas-widgets-rs</title>
+  <title>christmas-widgets-rs — Native Windows Desktop Christmas Widgets</title>
+  <meta name="description" content="Lightweight native Windows 10 and Windows 11 desktop Christmas widgets (Christmas tree with twinkling stars and multi-monitor cursor snowflakes) written in Rust with Per-Monitor V2 DPI support.">
+  <meta property="og:title" content="christmas-widgets-rs — Native Windows Desktop Christmas Widgets">
+  <meta property="og:description" content="Lightweight native Windows 10 and Windows 11 desktop Christmas widgets written in Rust with Per-Monitor V2 DPI and multi-monitor support.">
+  <meta property="og:type" content="website">
   <style>
     :root {
       --bg: #09090b;
@@ -103,6 +107,7 @@
     .btn:hover { background: var(--muted-bg); }
     .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
     .btn.primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .support { margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -251,6 +256,7 @@
         <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs/releases">Other releases</a>
         <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs">Source Code</a>
       </div>
+      <p class="support">Supports Windows 10 &amp; Windows 11 (x64) · Per-Monitor V2 DPI · Multi-monitor</p>
     </section>
 
     <section class="grid">
