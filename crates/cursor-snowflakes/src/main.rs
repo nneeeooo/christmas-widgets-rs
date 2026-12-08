@@ -15,10 +15,10 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     IDC_ARROW, KillTimer, LoadCursorW, LoadIconW, MSG, PostQuitMessage,
     RegisterClassW, SM_CXSCREEN, SM_CXVIRTUALSCREEN, SM_CYSCREEN, SM_CYVIRTUALSCREEN,
     SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_SHOW, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
-    SetForegroundWindow, SetTimer, SetWindowLongPtrW, SetWindowPos, ShowWindow, TPM_RIGHTBUTTON,
-    TrackPopupMenu, TranslateMessage, WM_COMMAND, WM_DESTROY, WM_LBUTTONUP, WM_RBUTTONUP,
-    WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
-    WS_POPUP,
+    SetForegroundWindow, SetPropW, SetTimer, SetWindowLongPtrW, SetWindowPos, ShowWindow,
+    TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WM_COMMAND, WM_DESTROY, WM_LBUTTONUP,
+    WM_RBUTTONUP, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
 };
 
 const REG_KEY: &str = "Software\\Cursor Snowflakes";
@@ -428,6 +428,7 @@ fn main() {
         let ex_style = WS_EX_LAYERED
             | WS_EX_TRANSPARENT
             | WS_EX_TOOLWINDOW
+            | WS_EX_NOACTIVATE
             | if on_top { WS_EX_TOPMOST } else { 0 };
         let title = to_wide(APP_NAME);
         let hwnd = CreateWindowExW(
@@ -474,6 +475,7 @@ fn main() {
 
         let state_ptr = Box::into_raw(state);
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, state_ptr as isize);
+        SetPropW(hwnd, to_wide("NonRudeHWND").as_ptr(), 1 as _);
         add_tray_icon(hwnd, hinstance, APP_NAME);
         (*state_ptr).step_and_render();
         ShowWindow(hwnd, SW_SHOW);
