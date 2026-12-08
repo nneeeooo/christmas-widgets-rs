@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christmas Widgets - Tree &amp; Snowflakes for Windows</title>
-  <meta name="description" content="Festive desktop Christmas widgets for Windows 10 and Windows 11: animated Christmas tree with twinkling stars and multi-monitor cursor snowflakes.">
-  <meta name="keywords" content="christmas tree desktop widget, cursor snowflakes, windows 11 christmas widget, windows 10 christmas tree, desktop snow">
+  <title>Christmas Widgets - Windows &amp; macOS Tree &amp; Snowflakes</title>
+  <meta name="description" content="Festive desktop Christmas widgets for Windows 10/11 and macOS (Intel &amp; Apple Silicon): animated Christmas tree and multi-monitor cursor snowflakes.">
+  <meta name="keywords" content="christmas tree desktop widget, cursor snowflakes, windows 11 christmas widget, macos christmas widget, desktop snow">
   <meta name="author" content="Andrii Lytvyn">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#09090b">
@@ -60,7 +60,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://nneeeooo.github.io/christmas-widgets-rs/#app",
         "name": "Christmas Widgets",
-        "operatingSystem": "Windows 10, Windows 11",
+        "operatingSystem": "Windows 10, Windows 11, macOS",
         "applicationCategory": "DesktopEnhancementApplication",
         "url": "https://nneeeooo.github.io/christmas-widgets-rs/",
         "downloadUrl": "https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-setup.exe",
@@ -406,21 +406,27 @@
           NSIS Installer
         </span>
       </div>
-      <h1 data-i18n="hero_title">Christmas Widgets for Windows</h1>
-      <p class="sub" data-i18n="hero_sub">Festive desktop Christmas widgets for Windows 10 &amp; Windows 11.</p>
+      <h1>Christmas Widgets</h1>
+      <p class="sub">Festive desktop Christmas widgets for Windows 10/11 and macOS (Intel &amp; Apple Silicon).</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-setup.exe" download>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
           </svg>
-          <span data-i18n="dl_btn">Download for Windows</span>
+          Download for Windows
+        </a>
+        <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-macos-arm64.zip" download>
+          macOS (Apple Silicon)
+        </a>
+        <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest/download/christmas-widgets-macos-x86_64.zip" download>
+          macOS (Intel)
         </a>
       </div>
     </section>
 
     <section class="doc-section">
-      <h2 class="sec-title" data-i18n="apps_title">Apps</h2>
-      <p class="sec-lead" data-i18n="apps_lead">Pick the Windows installer or run the portable apps directly on Windows 10 &amp; Windows 11 (x64).</p>
+      <h2 class="sec-title">Apps</h2>
+      <p class="sec-lead">Pick the Windows installer, portable Windows EXEs, or macOS <code>.app</code> bundles (Intel &amp; Apple Silicon).</p>
       <div class="grid">
         <div class="card">
           <h2>
@@ -489,7 +495,7 @@
       <h2 class="sec-title" data-i18n="inst_title">Installation, SmartScreen &amp; Cleanup</h2>
       <ul class="doc-list">
         <li data-i18n-html="inst_1"><strong>Installer vs. Portable:</strong> Download <code>christmas-widgets-setup.exe</code> if you want a guided Windows setup with checkboxes to pick which widgets to install, create Start Menu and Desktop shortcuts, and optionally register Windows startup. Prefer zero installation? Download standalone <code>green-christmas-tree.exe</code> and <code>cursor-snowflakes.exe</code> directly and run them from any folder.</li>
-        <li data-i18n-html="inst_2"><strong>Windows SmartScreen Note:</strong> Because these open-source binaries are not signed with a paid commercial Authenticode certificate, Windows Defender SmartScreen may show a "Windows protected your PC" prompt on first launch. Click <strong>More info</strong> and then <strong>Run anyway</strong> to start the installer or portable app. You can also inspect or compile the full source code yourself on GitHub.</li>
+        <li><strong>Windows SmartScreen / macOS Gatekeeper:</strong> Because these open-source binaries are unsigned, Windows may show SmartScreen ("More info" -&gt; "Run anyway") and macOS may ask you to right-click -&gt; <strong>Open</strong> (or allow in <strong>Privacy &amp; Security</strong>) on first launch.</li>
         <li data-i18n-html="inst_3"><strong>Clean Uninstall:</strong> If installed via <code>christmas-widgets-setup.exe</code>, remove both apps anytime from Windows <strong>Installed Apps</strong> (or run <code>Uninstall.exe</code>). The uninstaller deletes the executables, Start Menu and Desktop shortcuts, installer registry keys, and any <code>Run</code> startup entries created for the widgets.</li>
       </ul>
     </section>
@@ -497,7 +503,7 @@
     <section class="doc-section">
       <h2 class="sec-title" data-i18n="sup_title">Support</h2>
       <ul class="doc-list">
-        <li data-i18n-html="sup_1"><strong>Supported OS:</strong> Windows 10 &amp; Windows 11 (x64).</li>
+        <li><strong>Supported OS:</strong> Windows 10 &amp; Windows 11 (x64), macOS (Intel <code>x86_64</code> &amp; Apple Silicon <code>arm64</code>).</li>
         <li data-i18n-html="sup_2"><strong>Bugs &amp; Feedback:</strong> Open an issue on <a href="https://github.com/nneeeooo/christmas-widgets-rs/issues">GitHub Issues</a>.</li>
         <li data-i18n-html="sup_3"><strong>More Work:</strong> Visit <a href="https://andriilytvyn.pp.ua">andriilytvyn.pp.ua</a> for other projects and creatives.</li>
       </ul>
