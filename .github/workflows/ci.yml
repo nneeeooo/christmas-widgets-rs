@@ -74,6 +74,8 @@ jobs:
           </dict>
           </plist>
           PLIST
+            codesign --force --deep --sign - "${app}"
+            codesign --verify --verbose "${app}"
           done
           ln -s /Applications dist/Applications
           hdiutil create -volname "Christmas Widgets" -srcfolder dist -ov -format UDZO christmas-widgets-macos-universal.dmg

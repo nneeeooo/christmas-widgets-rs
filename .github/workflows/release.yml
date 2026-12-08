@@ -75,6 +75,8 @@ jobs:
           </dict>
           </plist>
           PLIST
+            codesign --force --deep --sign - "${app}"
+            codesign --verify --verbose "${app}"
           done
           ln -s /Applications dist/Applications
           hdiutil create -volname "Christmas Widgets" -srcfolder dist -ov -format UDZO christmas-widgets-macos-universal.dmg
@@ -84,8 +86,38 @@ jobs:
           name: release-macos
           path: christmas-widgets-macos-universal.dmg
 
+  sign-windows:
+    needs: [build-windows]
+    if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && secrets.SIGNPATH_API_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: unsigned-windows
+
+      - name: Sign Windows artifacts with SignPath
+        id: sign
+        uses: signpath/github-action-submit-signing-request@v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'christmas-widgets-rs' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG_SLUG || 'default' }}
+          input-artifact-path: unsigned-windows
+          output-artifact-directory: signed-windows
+          wait-for-completion: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          overwrite: true
+          path: signed-windows/*
+
   publish:
-    needs: [build-windows, build-macos]
+    needs: [build-windows, sign-windows, build-macos]
+    if: ${{ always() && needs.build-windows.result == 'success' && needs.build-macos.result == 'success' && (needs.sign-windows.result == 'success' || needs.sign-windows.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
