@@ -1,0 +1,11 @@
+[package]
+name = "cursor-snowflakes"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+widget-core = { path = "../widget-core" }
+windows-sys.workspace = true
+
+[build-dependencies]
+winresource.workspace = true
