@@ -1,4 +1,5 @@
 fn main() {
+    #[cfg(windows)]
     if std::env::var_os("CARGO_CFG_WINDOWS").is_some() {
         println!("cargo:rerun-if-changed=../../assets/tree/app.ico");
         let mut res = winresource::WindowsResource::new();
