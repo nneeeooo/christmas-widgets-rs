@@ -55,18 +55,23 @@
     .nav-links a:hover { color: var(--text); }
     main { max-width: 960px; width: 100%; flex: 1; margin: 0 auto; padding: 64px 24px 48px; }
     .hero { text-align: center; max-width: 640px; margin: 0 auto 56px; }
-    .pill {
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 9999px;
       border: 1px solid var(--border);
       background: var(--muted-bg);
       color: var(--muted);
       font-size: 0.75rem;
       font-weight: 500;
-      margin-bottom: 20px;
     }
     .hero img { display: block; margin: 0 auto 20px; width: 96px; height: auto; }
     h1 {
@@ -193,7 +198,12 @@
 
   <main>
     <section class="hero">
-      <div class="pill">Rust · Win32 API · Per-Monitor V2</div>
+      <div class="tags">
+        <span class="tag">Rust</span>
+        <span class="tag">Win32 API</span>
+        <span class="tag">Per-Monitor V2</span>
+        <span class="tag">NSIS</span>
+      </div>
       <img src="tree.png" alt="Green Christmas Tree">
       <h1>Christmas Widgets</h1>
       <p class="sub">Lightweight native Windows desktop Christmas widgets recreated in Rust.</p>
