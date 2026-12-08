@@ -10,8 +10,8 @@ RequestExecutionLevel user
 ManifestDPIAwareness PerMonitorV2
 
 !define MUI_ABORTWARNING
-!define MUI_ICON "..\assets\tree\app.ico"
-!define MUI_UNICON "..\assets\tree\app.ico"
+!define MUI_ICON "installer.ico"
+!define MUI_UNICON "installer.ico"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
@@ -62,6 +62,7 @@ Section -Post
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     WriteRegStr HKCU "Software\ChristmasWidgets" "InstallDir" "$INSTDIR"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets" "DisplayName" "Christmas Widgets"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets" "DisplayIcon" "$\"$INSTDIR\Uninstall.exe$\""
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets" "Publisher" "Andrii Lytvyn"
     WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets" "NoModify" 1
