@@ -7,6 +7,7 @@ OutFile "christmas-widgets-setup.exe"
 InstallDir "$LOCALAPPDATA\ChristmasWidgets"
 InstallDirRegKey HKCU "Software\ChristmasWidgets" "InstallDir"
 RequestExecutionLevel user
+ManifestDPIAwareness PerMonitorV2
 
 !define MUI_ABORTWARNING
 !define MUI_ICON "..\assets\tree\app.ico"
@@ -46,6 +47,17 @@ Section "Desktop Shortcuts" SecDesktop
     ${EndIf}
 SectionEnd
 
+Section /o "Start with Windows" SecStartup
+    ${If} ${SectionIsSelected} ${SecTree}
+        WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Green Christmas Tree" "$\"$INSTDIR\green-christmas-tree.exe$\""
+        WriteRegDWORD HKCU "Software\Green Christmas Tree" "StartUp" 1
+    ${EndIf}
+    ${If} ${SectionIsSelected} ${SecSnow}
+        WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Cursor Snowflakes" "$\"$INSTDIR\cursor-snowflakes.exe$\""
+        WriteRegDWORD HKCU "Software\Cursor Snowflakes" "StartUp" 1
+    ${EndIf}
+SectionEnd
+
 Section -Post
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     WriteRegStr HKCU "Software\ChristmasWidgets" "InstallDir" "$INSTDIR"
@@ -62,6 +74,7 @@ SectionEnd
     !insertmacro MUI_DESCRIPTION_TEXT ${SecTree} "Animated desktop Christmas tree with twinkling stars and garland."
     !insertmacro MUI_DESCRIPTION_TEXT ${SecSnow} "Snowflakes following the mouse cursor with holiday countdown."
     !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Create Desktop shortcuts for the selected widgets."
+    !insertmacro MUI_DESCRIPTION_TEXT ${SecStartup} "Automatically launch selected widgets when Windows starts."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Section "Uninstall"
@@ -77,6 +90,8 @@ Section "Uninstall"
     Delete "$SMPROGRAMS\Christmas Widgets\Uninstall Christmas Widgets.lnk"
     RMDir "$SMPROGRAMS\Christmas Widgets"
 
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Green Christmas Tree"
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Cursor Snowflakes"
     DeleteRegKey HKCU "Software\ChristmasWidgets"
     DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChristmasWidgets"
 SectionEnd
