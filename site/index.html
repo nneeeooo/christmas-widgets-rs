@@ -114,6 +114,38 @@
       color: var(--text);
       overflow-x: auto;
     }
+    .piggie-box {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .piggie-btn {
+      background: var(--muted-bg);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .piggie-btn:hover { transform: scale(1.08); border-color: #3f3f46; }
+    .piggie-bubble {
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .piggie-bubble a { color: var(--text); font-weight: 500; text-decoration: none; }
+    .piggie-bubble a:hover { text-decoration: underline; }
     footer {
       border-top: 1px solid var(--border);
       max-width: 960px;
@@ -172,11 +204,37 @@
 
     <pre class="code">cargo build --release
 &amp; "C:\Program Files (x86)\NSIS\makensis.exe" installer\christmas-widgets.nsi</pre>
+
+    <div class="piggie-box">
+      <button class="piggie-btn" id="piggie-btn" type="button" title="Click for another line">🐷</button>
+      <div class="piggie-bubble">
+        <span id="piggie-line"></span>
+        <a href="https://andriilytvyn.pp.ua" target="_blank" rel="noopener">andriilytvyn.pp.ua →</a>
+      </div>
+    </div>
   </main>
 
   <footer>
     <span>Original sprites and icons in assets/ belong to their respective authors.</span>
     <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
   </footer>
+
+  <script>
+    const lines = [
+      "Oink! More AI video, ad creatives & side projects at ",
+      "Sniffing for cool stuff? Visit ",
+      "Festive piggie says: check out ",
+      "Built by Andrii — see the rest of my work on ",
+      "Click the piggie again or hop over to "
+    ];
+    let idx = Math.floor(Math.random() * lines.length);
+    const el = document.getElementById("piggie-line");
+    const render = () => { el.textContent = lines[idx]; };
+    render();
+    document.getElementById("piggie-btn").addEventListener("click", () => {
+      idx = (idx + 1) % lines.length;
+      render();
+    });
+  </script>
 </body>
 </html>
