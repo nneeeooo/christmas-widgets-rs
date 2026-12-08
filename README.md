@@ -42,7 +42,7 @@
 
 ## Releases
 
-Download `christmas-widgets-setup.exe`, portable Windows EXEs, or `christmas-widgets-macos-arm64.zip` / `christmas-widgets-macos-x86_64.zip` from [GitHub Releases](https://github.com/nneeeooo/christmas-widgets-rs/releases).
+Download `christmas-widgets-setup.exe`, portable Windows EXEs, or the universal macOS installer `christmas-widgets-macos-universal.dmg` from [GitHub Releases](https://github.com/nneeeooo/christmas-widgets-rs/releases).
 
 ## Build
 
