@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Widgets — Rust</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --card: #131c26;
+      --border: #233142;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2ea043;
+      --accent-hover: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132233 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 20px 64px;
+      text-align: center;
+    }
+    .hero-img { width: 130px; height: auto; image-rendering: auto; }
+    h1 { margin: 16px 0 8px; font-size: 2.2rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn:hover { border-color: #3d5169; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="hero-img" src="tree.png" alt="Green Christmas Tree">
+    <h1>Christmas Widgets — Rust</h1>
+    <p class="sub">Lightweight native Windows desktop Christmas widgets recreated in Rust from classic Delphi originals.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/nneeeooo/christmas-widgets-rs/releases/latest">Download Latest Release</a>
+      <a class="btn" href="https://github.com/nneeeooo/christmas-widgets-rs">View on GitHub</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Green Christmas Tree</h2>
+        <p>Draggable layered PNG tree with 8-frame animated garland, 150 twinkling falling stars, opacity control, always-on-top, system tray menu, and Per-Monitor V2 DPI awareness.</p>
+      </div>
+      <div class="card">
+        <h2>Cursor Snowflakes</h2>
+        <p>Click-through multi-monitor overlay that spawns snowflakes around the cursor, displays a holiday countdown (Christmas, New Year, Julian), and keeps the secondary taskbar visible.</p>
+      </div>
+    </div>
+
+    <footer>
+      Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a> · Original sprites and icons belong to their respective authors.
+    </footer>
+  </main>
+</body>
+</html>
