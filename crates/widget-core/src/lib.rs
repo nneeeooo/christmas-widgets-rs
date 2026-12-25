@@ -16,10 +16,10 @@ pub struct RgbaImage {
 
 impl RgbaImage {
     pub fn from_png_bytes(bytes: &[u8]) -> Self {
-        let mut decoder = png::Decoder::new(bytes);
+        let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
         decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
         let mut reader = decoder.read_info().expect("valid PNG header");
-        let mut buf = vec![0; reader.output_buffer_size()];
+        let mut buf = vec![0; reader.output_buffer_size().expect("known output size")];
         let info = reader.next_frame(&mut buf).expect("valid PNG frame");
         let raw = &buf[..info.buffer_size()];
         let data = match info.color_type {
